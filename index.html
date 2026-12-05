@@ -371,6 +371,49 @@ input:focus {
   background: #000;
 }
 
+/* There's More Modal */
+.more-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(35,15,65,.65);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.more-modal-content {
+  width: 100%;
+  max-width: 350px;
+  padding: 30px 20px;
+  text-align: center;
+  background: rgba(255,255,255,.97);
+  border: 2px solid #c4b5fd;
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+  animation: fadeIn .5s ease-in-out;
+}
+
+.more-modal-content h2 {
+  color: #3b1e6d;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
+}
+
+.more-proceed-btn {
+  padding: 11px 30px;
+  border: none;
+  border-radius: 50px;
+  color: white;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  font-weight: 600;
+}
+
+.more-proceed-btn:hover {
+  transform: translateY(-3px);
+}
+
 /* Farewell Screen */
 .farewell-screen {
   display: none;
@@ -523,7 +566,7 @@ input:focus {
       Click Here ↗
     </button>
 
-    <!-- CONFIRMATION -->
+    <!-- FIRST CONFIRMATION -->
     <div class="confirmation-box" id="confirmationBox">
       <h2>Are you sure to proceed?</h2>
 
@@ -533,7 +576,7 @@ input:focus {
       </div>
     </div>
 
-    <!-- VIDEO -->
+    <!-- FIRST VIDEO -->
     <div class="video-container" id="videoContainer">
       <video id="myVideo" controls playsinline preload="metadata" onended="finishVideo()">
         <source src="channel.mp4" type="video/mp4">
@@ -541,16 +584,36 @@ input:focus {
       </video>
     </div>
 
-    <!-- FAREWELL -->
+    <!-- SECOND VIDEO -->
+    <div class="video-container" id="secondVideoContainer">
+      <video id="secondVideo" controls playsinline preload="metadata" onended="finishSecondVideo()">
+        <source src="chann.mp4" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+    </div>
+
+    <!-- FINAL FAREWELL SCREEN -->
     <div class="farewell-screen" id="farewellScreen">
       <h1>See yaaah!</h1>
       <p>Looking forward to seeing you. Take care!</p>
 
-      <!-- DUCK IMAGE -->
+      <!-- DUCK IMAGE - FINAL ENDING -->
       <img src="duck.jpg" alt="A cute duck" class="duck-image">
     </div>
+
   </div>
 
+</div>
+
+<!-- THERE'S MORE MODAL -->
+<div class="more-modal" id="moreModal">
+  <div class="more-modal-content">
+    <h2>There's more!</h2>
+
+    <button class="more-proceed-btn" onclick="playSecondVideo()">
+      Proceed ➔
+    </button>
+  </div>
 </div>
 
 <script>
@@ -663,7 +726,7 @@ function chooseColor(color) {
   goToStep(5);
 }
 
-// Show confirmation
+// Show first confirmation
 function showConfirmation() {
   $('videoBtn').style.display = 'none';
   $('confirmationBox').style.display = 'block';
@@ -675,7 +738,7 @@ function goBack() {
   $('videoBtn').style.display = 'block';
 }
 
-// Play video after confirmation
+// Play first video
 function playVideo() {
   const video = $('myVideo');
 
@@ -691,7 +754,7 @@ function playVideo() {
   });
 }
 
-// Automatically close video and show farewell
+// First video ends: show There's More modal
 function finishVideo() {
   const video = $('myVideo');
 
@@ -699,6 +762,33 @@ function finishVideo() {
   video.currentTime = 0;
 
   $('videoContainer').style.display = 'none';
+  $('moreModal').style.display = 'flex';
+}
+
+// Proceed to second video
+function playSecondVideo() {
+  const video = $('secondVideo');
+
+  $('moreModal').style.display = 'none';
+  $('secondVideoContainer').style.display = 'block';
+
+  video.currentTime = 0;
+
+  video.play().catch(() => {
+    $('secondVideoContainer').style.display = 'none';
+    $('moreModal').style.display = 'flex';
+    alert('Unable to play chann.mp4. Please check the video file.');
+  });
+}
+
+// Second video ends: show final duck photo
+function finishSecondVideo() {
+  const video = $('secondVideo');
+
+  video.pause();
+  video.currentTime = 0;
+
+  $('secondVideoContainer').style.display = 'none';
   $('farewellScreen').style.display = 'block';
 }
 </script>
