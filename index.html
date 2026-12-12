@@ -1,796 +1,1278 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Special Plan</title>
+<title>Happy Birthday Chann!</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #bfa8e6, #ecdcf7);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+    padding: 25px 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #bfa8e6, #ecdcf7);
 }
 
-/* Flowers */
+/* FLOWER BACKGROUND */
 .top-left-floral-bg {
-  position: fixed;
-  top: -20px;
-  left: -20px;
-  z-index: 1;
-  font-size: 110px;
-  opacity: .22;
-  filter: grayscale(60%);
-  transform: rotate(-15deg);
-  pointer-events: none;
+    position: fixed;
+    top: -20px;
+    left: -20px;
+    z-index: 1;
+    font-size: 110px;
+    opacity: .22;
+    filter: grayscale(60%);
+    transform: rotate(-15deg);
+    pointer-events: none;
 }
 
 .flower-background {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
 }
 
 .flower {
-  position: absolute;
-  font-size: 26px;
-  opacity: .28;
-  filter: grayscale(30%) blur(.4px);
-  animation: floatAesthetic 14s ease-in-out infinite alternate;
+    position: absolute;
+    font-size: 26px;
+    opacity: .28;
+    filter: grayscale(30%) blur(.4px);
+    animation: floatAesthetic 14s ease-in-out infinite alternate;
 }
 
 @keyframes floatAesthetic {
-  0% { transform: translateY(0) rotate(0); opacity: .15; }
-  50% { opacity: .35; }
-  100% { transform: translateY(-45px) rotate(25deg); opacity: .22; }
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: .15;
+    }
+    50% {
+        opacity: .35;
+    }
+    100% {
+        transform: translateY(-45px) rotate(25deg);
+        opacity: .22;
+    }
 }
 
-/* Main Card */
+/* MAIN CARD */
 .card {
-  width: 90%;
-  max-width: 600px;
-  max-height: 90vh;
-  padding: 35px 25px;
-  position: relative;
-  z-index: 2;
-  overflow-y: auto;
-  text-align: center;
-  background: rgba(255,255,255,.78);
-  backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(255,255,255,.9);
-  border-radius: 28px;
-  box-shadow: 0 20px 45px rgba(91,46,170,.15);
-  animation: floatCard 4s ease-in-out infinite;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    padding: 35px 25px;
+    position: relative;
+    z-index: 2;
+    overflow-y: auto;
+    overflow-x: hidden;
+    text-align: center;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255,255,255,.95);
+    border-radius: 28px;
+    box-shadow: 0 20px 45px rgba(91,46,170,.15), inset 0 0 0 1.5px rgba(196,181,253,.4);
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+/* SOFT MINIMALIST CORNER GLOWS INSIDE CARD */
+.card::before,
+.card::after {
+    content: '';
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card::before {
+    top: -55px;
+    right: -55px;
+    background: radial-gradient(circle, rgba(167,139,250,.28) 0%, transparent 70%);
+}
+
+.card::after {
+    bottom: -55px;
+    left: -55px;
+    background: radial-gradient(circle, rgba(196,181,253,.32) 0%, transparent 70%);
 }
 
 @keyframes floatCard {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
+/* CARD HEADER DECORATIONS */
 .card-header-corner {
-  display: flex;
-  justify-content: flex-start;
-  margin: -10px 0 5px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: -10px 0 10px;
 }
 
 .flower-icon-transparent {
-  font-size: 28px;
-  opacity: .35;
-  filter: grayscale(50%);
+    font-size: 25px;
+    opacity: .35;
+    filter: grayscale(40%);
 }
 
-/* Text */
+.sparkle-accent {
+    color: #9333ea;
+    opacity: .35;
+    font-size: 15px;
+    letter-spacing: 6px;
+}
+
+/* TEXT */
 h1 {
-  margin-bottom: 8px;
-  color: #3b1e6d;
-  font-size: 1.5rem;
-  font-weight: 700;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 8px;
+    color: #3b1e6d;
+    font-size: 1.5rem;
+    font-weight: 700;
 }
 
 .subtext {
-  margin-bottom: 20px;
-  color: #5d35a8;
-  font-size: .92rem;
-  font-weight: 500;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+    color: #5d35a8;
+    font-size: .92rem;
+    font-weight: 500;
 }
 
 label {
-  display: block;
-  margin: 15px 0 6px;
-  text-align: left;
-  color: #4c1d95;
-  font-size: .95rem;
-  font-weight: 600;
+    display: block;
+    margin: 15px 0 6px;
+    text-align: left;
+    color: #4c1d95;
+    font-size: .95rem;
+    font-weight: 600;
 }
 
-/* Buttons */
+/* BUTTONS */
 button {
-  font-family: inherit;
-  cursor: pointer;
-  transition: .3s ease;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .3s ease;
 }
 
 .btn-group {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 15px;
-  min-height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 80px;
 }
 
 .btn-primary {
-  padding: 12px 28px;
-  border: none;
-  border-radius: 50px;
-  font-size: .95rem;
-  font-weight: 600;
-  box-shadow: 0 4px 15px rgba(0,0,0,.08);
-  touch-action: manipulation;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    font-size: .95rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(0,0,0,.08);
+    touch-action: manipulation;
 }
 
 .btn-yes, .btn-submit {
-  color: white;
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
 }
 
 .btn-yes {
-  z-index: 10;
-  transform-origin: center;
+    z-index: 10;
+    transform-origin: center;
 }
 
 .btn-no {
-  color: #6d28d9;
-  background: white;
-  border: 2px solid #c4b5fd;
+    color: #6d28d9;
+    background: white;
+    border: 2px solid #c4b5fd;
 }
 
 .btn-no:hover {
-  background: #f5f3ff;
+    background: #f5f3ff;
 }
 
 .btn-yes:hover, .btn-submit:hover {
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  box-shadow: 0 6px 20px rgba(124,58,237,.38);
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    box-shadow: 0 6px 20px rgba(124,58,237,.38);
 }
 
 .btn-submit {
-  width: 100%;
-  margin-top: 15px;
-  padding: 13px;
-  border: none;
-  border-radius: 50px;
-  font-size: 1rem;
-  font-weight: 600;
-  box-shadow: 0 4px 15px rgba(124,58,237,.25);
+    width: 100%;
+    margin-top: 15px;
+    padding: 13px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(124,58,237,.25);
 }
 
 .btn-submit:hover {
-  transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
-/* Inputs */
+/* INPUTS */
 input {
-  width: 100%;
-  margin-bottom: 12px;
-  padding: 12px 16px;
-  border: 2px solid #c4b5fd;
-  border-radius: 16px;
-  outline: none;
-  background: rgba(255,255,255,.95);
-  color: #3b1e6d;
-  font: .92rem 'Poppins', sans-serif;
-  transition: .3s;
+    width: 100%;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border: 2px solid #c4b5fd;
+    border-radius: 16px;
+    outline: none;
+    background: rgba(255,255,255,.95);
+    color: #3b1e6d;
+    font: .92rem 'Poppins', sans-serif;
+    transition: .3s;
 }
 
 input:focus {
-  border-color: #7c3aed;
-  box-shadow: 0 0 0 3px rgba(124,58,237,.15);
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124,58,237,.15);
 }
 
-/* Outfit Colors */
+/* OUTFIT COLORS */
 .color-btn-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
 }
 
 .btn-color {
-  flex: 1;
-  min-width: 90px;
-  padding: 12px 10px;
-  border-radius: 16px;
-  font-size: .95rem;
-  font-weight: 600;
+    flex: 1;
+    min-width: 90px;
+    padding: 12px 10px;
+    border-radius: 16px;
+    font-size: .95rem;
+    font-weight: 600;
 }
 
 .btn-color:hover {
-  transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
 .btn-white {
-  color: #2e1065;
-  background: white;
-  border: 2px solid #c4b5fd;
+    color: #2e1065;
+    background: white;
+    border: 2px solid #c4b5fd;
 }
 
 .btn-black {
-  color: white;
-  background: #1e1b4b;
-  border: 2px solid #1e1b4b;
+    color: white;
+    background: #1e1b4b;
+    border: 2px solid #1e1b4b;
 }
 
 .btn-any {
-  color: white;
-  background: linear-gradient(135deg, #a78bfa, #7c3aed);
-  border: none;
+    color: white;
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+    border: none;
 }
 
-/* Steps */
+/* STEPS */
 .step-section {
-  display: none;
-  opacity: 0;
-  animation: fadeIn .5s ease-in-out forwards;
+    position: relative;
+    z-index: 1;
+    display: none;
+    opacity: 0;
+    animation: fadeIn .5s ease-in-out forwards;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-/* Summary */
+/* SUMMARY */
 .summary-card {
-  margin-top: 15px;
-  padding: 22px 20px;
-  text-align: left;
-  background: rgba(255,255,255,.92);
-  border: 1.5px solid rgba(196,181,253,.5);
-  border-radius: 20px;
-  box-shadow: 0 8px 24px rgba(91,46,170,.08);
+    margin-top: 15px;
+    padding: 22px 20px;
+    text-align: left;
+    background: rgba(255,255,255,.92);
+    border: 1.5px solid rgba(196,181,253,.5);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(91,46,170,.08);
 }
 
 .summary-item {
-  margin-bottom: 12px;
-  color: #3b1e6d;
-  font-size: .95rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+    margin-bottom: 12px;
+    color: #3b1e6d;
+    font-size: .95rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
 .summary-item:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
 .summary-item strong {
-  color: #6d28d9;
+    color: #6d28d9;
 }
 
-/* Video Button */
+/* VIDEO BUTTON */
 .video-btn {
-  display: block;
-  margin: 18px 0 0 auto;
-  padding: 11px 25px;
-  border: none;
-  border-radius: 50px;
-  color: white;
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
-  font-size: .9rem;
-  font-weight: 600;
-  box-shadow: 0 4px 15px rgba(124,58,237,.2);
+    display: block;
+    margin: 18px 0 0 auto;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    font-size: .9rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(124,58,237,.2);
 }
 
 .video-btn:hover {
-  transform: translateY(-3px);
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  box-shadow: 0 6px 20px rgba(124,58,237,.35);
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
 }
 
-/* Confirmation Screen */
+/* BIRTHDAY INTRO */
+.intro-screen {
+    position: relative;
+    z-index: 1;
+    display: block;
+    animation: fadeIn .7s ease-in-out;
+}
+
+.intro-screen h1 {
+    margin-bottom: 20px;
+    font-size: clamp(1.22rem, 4.3vw, 1.85rem);
+    white-space: nowrap;
+    letter-spacing: -0.2px;
+}
+
+/* DECORATED PHOTO FRAME */
+.photo-decor-container {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto 22px;
+}
+
+.photo-frame {
+    position: relative;
+    padding: 7px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(196,181,253,.55));
+    border: 1px solid rgba(196,181,253,.6);
+    box-shadow: 0 12px 30px rgba(91,46,170,.15);
+}
+
+.photo-frame::before {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 34px;
+    border: 1.5px dashed rgba(167,139,250,.45);
+    pointer-events: none;
+}
+
+.intro-photo {
+    display: block;
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 22px;
+}
+
+/* FLOATING SPARKLE DECORATIONS AROUND PHOTO */
+.decor-star {
+    position: absolute;
+    color: #8b5cf6;
+    opacity: .6;
+    pointer-events: none;
+    animation: pulseDecor 3s ease-in-out infinite alternate;
+}
+
+.decor-star.top-right {
+    top: -12px;
+    right: -18px;
+    font-size: 18px;
+}
+
+.decor-star.bottom-left {
+    bottom: -10px;
+    left: -18px;
+    font-size: 16px;
+    animation-delay: 1s;
+}
+
+.decor-star.mid-left {
+    top: 30%;
+    left: -24px;
+    font-size: 12px;
+    opacity: .4;
+    animation-delay: .5s;
+}
+
+.decor-star.mid-right {
+    bottom: 28%;
+    right: -24px;
+    font-size: 12px;
+    opacity: .4;
+    animation-delay: 1.5s;
+}
+
+@keyframes pulseDecor {
+    0% {
+        transform: scale(0.9) rotate(0deg);
+        opacity: .4;
+    }
+    100% {
+        transform: scale(1.15) rotate(12deg);
+        opacity: .8;
+    }
+}
+
+/* SUBTLE MINIMALIST DIVIDER LINE */
+.intro-line-decor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0 auto 18px;
+    opacity: .45;
+}
+
+.intro-line-decor span.line {
+    width: 40px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #8b5cf6, transparent);
+}
+
+.intro-line-decor span.dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #7c3aed;
+}
+
+/* CLICK HERE - BOTTOM RIGHT */
+.intro-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.intro-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 0;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    font-size: .95rem;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(124,58,237,.24);
+}
+
+.intro-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(124,58,237,.35);
+}
+
+/* CONFIRMATION */
 .confirmation-box {
-  display: none;
-  margin-top: 20px;
-  padding: 25px 18px;
-  background: rgba(255,255,255,.92);
-  border: 1.5px solid rgba(196,181,253,.6);
-  border-radius: 20px;
-  animation: fadeIn .5s ease-in-out;
+    display: none;
+    margin-top: 20px;
+    padding: 25px 18px;
+    background: rgba(255,255,255,.92);
+    border: 1.5px solid rgba(196,181,253,.6);
+    border-radius: 20px;
+    animation: fadeIn .5s ease-in-out;
 }
 
 .confirmation-box h2 {
-  color: #3b1e6d;
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-}
-
-.confirmation-box p {
-  color: #5d35a8;
-  font-size: .9rem;
-  margin-bottom: 20px;
+    color: #3b1e6d;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
 }
 
 .confirmation-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
 }
 
 .confirm-btn {
-  padding: 11px 25px;
-  border: none;
-  border-radius: 50px;
-  font-size: .9rem;
-  font-weight: 600;
+    padding: 11px 25px;
+    border: none;
+    border-radius: 50px;
+    font-size: .9rem;
+    font-weight: 600;
 }
 
 .proceed-btn {
-  color: white;
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
 }
 
 .back-btn {
-  color: #6d28d9;
-  background: white;
-  border: 2px solid #c4b5fd;
+    color: #6d28d9;
+    background: white;
+    border: 2px solid #c4b5fd;
 }
 
 .confirm-btn:hover {
-  transform: translateY(-2px);
+    transform: translateY(-2px);
 }
 
-/* Video Container */
+/* VIDEOS */
 .video-container {
-  display: none;
-  margin-top: 20px;
-  animation: fadeIn .5s ease-in-out;
+    display: none;
+    margin-top: 20px;
+    animation: fadeIn .5s ease-in-out;
 }
 
 .video-container video {
-  display: block;
-  width: 100%;
-  max-height: 350px;
-  border-radius: 16px;
-  border: 2px solid #c4b5fd;
-  background: #000;
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    border-radius: 16px;
+    border: 2px solid #c4b5fd;
+    background: #000;
 }
 
-/* There's More Modal */
+/* THERE'S MORE MODAL */
 .more-modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(35,15,65,.65);
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(35,15,65,.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
 .more-modal-content {
-  width: 100%;
-  max-width: 350px;
-  padding: 30px 20px;
-  text-align: center;
-  background: rgba(255,255,255,.97);
-  border: 2px solid #c4b5fd;
-  border-radius: 22px;
-  box-shadow: 0 15px 40px rgba(0,0,0,.2);
-  animation: fadeIn .5s ease-in-out;
+    width: 100%;
+    max-width: 350px;
+    padding: 30px 20px;
+    text-align: center;
+    background: rgba(255,255,255,.97);
+    border: 2px solid #c4b5fd;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+    animation: fadeIn .5s ease-in-out;
 }
 
 .more-modal-content h2 {
-  color: #3b1e6d;
-  margin-bottom: 20px;
-  font-size: 1.4rem;
+    color: #3b1e6d;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
 }
 
 .more-proceed-btn {
-  padding: 11px 30px;
-  border: none;
-  border-radius: 50px;
-  color: white;
-  background: linear-gradient(135deg, #7c3aed, #5b21b6);
-  font-weight: 600;
+    padding: 11px 30px;
+    border: none;
+    border-radius: 50px;
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    font-weight: 600;
 }
 
 .more-proceed-btn:hover {
-  transform: translateY(-3px);
+    transform: translateY(-3px);
 }
 
-/* Farewell Screen */
+/* FAREWELL */
 .farewell-screen {
-  display: none;
-  padding: 35px 10px;
-  animation: fadeIn .7s ease-in-out forwards;
+    display: none;
+    padding: 35px 10px;
+    animation: fadeIn .7s ease-in-out forwards;
 }
 
 .farewell-screen h1 {
-  margin-bottom: 10px;
-  font-size: 2rem;
+    margin-bottom: 10px;
+    font-size: 2rem;
 }
 
 .farewell-screen p {
-  color: #5d35a8;
-  font-size: .95rem;
+    color: #5d35a8;
+    font-size: .95rem;
 }
 
-/* Duck Image */
+/* DUCK IMAGE */
 .duck-image {
-  display: block;
-  width: 100%;
-  max-width: 280px;
-  max-height: 250px;
-  object-fit: contain;
-  margin: 20px auto 0;
-  border-radius: 18px;
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    max-height: 250px;
+    object-fit: contain;
+    margin: 20px auto 0;
+    border-radius: 18px;
 }
 
-/* Responsive */
+/* RESPONSIVE */
 @media (max-width: 480px) {
-  .card {
-    padding: 30px 20px;
-  }
+    .card {
+        padding: 28px 18px;
+    }
 
-  h1 {
-    font-size: 1.3rem;
-  }
+    h1 {
+        font-size: 1.25rem;
+    }
 
-  .video-btn {
-    padding: 10px 20px;
-    font-size: .82rem;
-  }
+    .intro-screen h1 {
+        font-size: 1.2rem;
+    }
 
-  .duck-image {
-    max-width: 220px;
-  }
+    /* PHOTO ON MOBILE */
+    .intro-photo {
+        width: 165px;
+        height: 165px;
+    }
+
+    .intro-btn {
+        padding: 11px 25px;
+    }
+
+    .video-btn {
+        padding: 10px 20px;
+        font-size: .82rem;
+    }
+
+    .duck-image {
+        max-width: 220px;
+    }
+}
+
+@media (max-width: 360px) {
+    .intro-screen h1 {
+        font-size: 1.08rem;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- FLOWER DECORATIONS -->
 <div class="top-left-floral-bg">🌸</div>
 
 <div class="flower-background">
-  <span class="flower" style="top:8%; left:12%; animation-delay:0s;">🌸</span>
-  <span class="flower" style="top:20%; left:85%; animation-delay:1.5s;">🌸</span>
-  <span class="flower" style="top:32%; left:18%; animation-delay:3s;">🌸</span>
-  <span class="flower" style="top:15%; left:45%; animation-delay:2s;">🌸</span>
-  <span class="flower" style="top:50%; left:8%; animation-delay:4.5s;">🌸</span>
-  <span class="flower" style="top:65%; left:90%; animation-delay:2.5s;">🌸</span>
-  <span class="flower" style="top:82%; left:22%; animation-delay:1s;">🌸</span>
-  <span class="flower" style="top:88%; left:75%; animation-delay:3.5s;">🌸</span>
-  <span class="flower" style="top:42%; left:82%; animation-delay:5s;">🌸</span>
-  <span class="flower" style="top:75%; left:50%; animation-delay:1.8s;">🌸</span>
+    <span class="flower" style="top:8%;left:12%;">🌸</span>
+    <span class="flower" style="top:20%;left:85%;animation-delay:1.5s;">🌸</span>
+    <span class="flower" style="top:32%;left:18%;animation-delay:3s;">🌸</span>
+    <span class="flower" style="top:15%;left:45%;animation-delay:2s;">🌸</span>
+    <span class="flower" style="top:50%;left:8%;animation-delay:4.5s;">🌸</span>
+    <span class="flower" style="top:65%;left:90%;animation-delay:2.5s;">🌸</span>
+    <span class="flower" style="top:82%;left:22%;animation-delay:1s;">🌸</span>
+    <span class="flower" style="top:88%;left:75%;animation-delay:3.5s;">🌸</span>
+    <span class="flower" style="top:42%;left:82%;animation-delay:5s;">🌸</span>
+    <span class="flower" style="top:75%;left:50%;animation-delay:1.8s;">🌸</span>
 </div>
 
+<!-- MAIN CARD -->
 <div class="card">
 
-  <div class="card-header-corner">
-    <span class="flower-icon-transparent">🌸</span>
-  </div>
-
-  <!-- STEP 1 -->
-  <div id="step1">
-    <h1>Will you go out with me?</h1>
-    <p class="subtext">i have to give your gift po</p>
-
-    <div class="btn-group">
-      <button class="btn-primary btn-yes" id="yesBtn" onclick="goToStep(2)">Yes</button>
-      <button class="btn-primary btn-no" id="noBtn">No</button>
-    </div>
-  </div>
-
-  <!-- STEP 2 -->
-  <div class="step-section" id="step2">
-    <h1>Yey! You actually said yes!</h1>
-
-    <label for="datetime">What is your free time?</label>
-    <input type="datetime-local" id="datetime">
-
-    <button class="btn-submit" onclick="saveDate()">Next Step ➔</button>
-  </div>
-
-  <!-- STEP 3 -->
-  <div class="step-section" id="step3">
-    <h1>Where & What to Eat?</h1>
-
-    <label for="locationInput">Where do you want to go?</label>
-    <input type="text" id="locationInput" placeholder="e.g. Coffee shop, Mall, Park...">
-
-    <label for="foodInput">What do you want to eat?</label>
-    <input type="text" id="foodInput" placeholder="e.g. Samgyupsal, Pizza, Ice cream...">
-
-    <button class="btn-submit" onclick="savePreferences()">Next Step ➔</button>
-  </div>
-
-  <!-- STEP 4 -->
-  <div class="step-section" id="step4">
-    <h1>What color should we wear?</h1>
-    <p class="subtext">Pick an outfit color or choose your own</p>
-
-    <div class="color-btn-group">
-      <button class="btn-color btn-white" onclick="chooseColor('White')">White</button>
-      <button class="btn-color btn-black" onclick="chooseColor('Black')">Black</button>
-      <button class="btn-color btn-any" onclick="showCustomColor()">Others</button>
+    <div class="card-header-corner">
+        <span class="flower-icon-transparent">🌸</span>
+        <span class="sparkle-accent">✦ ✧ ✦</span>
+        <span class="flower-icon-transparent">🌸</span>
     </div>
 
-    <div id="customColorSection" style="display:none;margin-top:20px">
-      <label for="customColor">What color would you like to wear?</label>
-      <input type="text" id="customColor" placeholder="e.g. Blue, Pink, Red, Beige...">
-      <button class="btn-submit" onclick="submitCustomColor()">Use This Color</button>
-    </div>
-  </div>
+    <!-- BIRTHDAY INTRO -->
+    <div class="intro-screen" id="introScreen">
 
-  <!-- STEP 5 -->
-  <div class="step-section" id="step5">
-    <h1>Please screenshot and send it to me</h1>
+        <h1>Happy Birthday Chann!🥳</h1>
 
-    <div class="summary-card">
-      <div class="summary-item">
-        <strong>Date & Time:</strong> <span id="sumTime"></span>
-      </div>
+        <div class="photo-decor-container">
+            <span class="decor-star top-right">✦</span>
+            <span class="decor-star mid-right">✧</span>
+            <span class="decor-star bottom-left">✦</span>
+            <span class="decor-star mid-left">✧</span>
 
-      <div class="summary-item">
-        <strong>Spot:</strong> <span id="sumPlace"></span>
-      </div>
+            <div class="photo-frame">
+                <img
+                    src="sge.jpg"
+                    alt="Birthday photo"
+                    class="intro-photo"
+                >
+            </div>
+        </div>
 
-      <div class="summary-item">
-        <strong>Food:</strong> <span id="sumFood"></span>
-      </div>
+        <div class="intro-line-decor">
+            <span class="line"></span>
+            <span class="dot"></span>
+            <span class="line"></span>
+        </div>
 
-      <div class="summary-item">
-        <strong>Dress Code:</strong> <span id="sumDress"></span>
-      </div>
-    </div>
+        <div class="intro-actions">
+            <button
+                class="intro-btn"
+                onclick="startSurprise()"
+            >
+                Click here
+            </button>
+        </div>
 
-    <!-- CLICK HERE -->
-    <button class="video-btn" id="videoBtn" onclick="showConfirmation()">
-      Click Here ↗
-    </button>
-
-    <!-- FIRST CONFIRMATION -->
-    <div class="confirmation-box" id="confirmationBox">
-      <h2>Are you sure to proceed?</h2>
-
-      <div class="confirmation-actions">
-        <button class="confirm-btn proceed-btn" onclick="playVideo()">Proceed</button>
-        <button class="confirm-btn back-btn" onclick="goBack()">Go Back</button>
-      </div>
     </div>
 
-    <!-- FIRST VIDEO -->
-    <div class="video-container" id="videoContainer">
-      <video id="myVideo" controls playsinline preload="metadata" onended="finishVideo()">
-        <source src="channel.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
+    <!-- STEP 1 -->
+    <div id="step1" style="display:none; position:relative; z-index:1;">
+
+        <h1>Will you go out with me?</h1>
+
+        <p class="subtext">
+            i have to give your gift po
+        </p>
+
+        <div class="btn-group">
+
+            <button
+                class="btn-primary btn-yes"
+                id="yesBtn"
+                onclick="goToStep(2)"
+            >
+                Yes
+            </button>
+
+            <button
+                class="btn-primary btn-no"
+                id="noBtn"
+            >
+                No
+            </button>
+
+        </div>
     </div>
 
-    <!-- SECOND VIDEO -->
-    <div class="video-container" id="secondVideoContainer">
-      <video id="secondVideo" controls playsinline preload="metadata" onended="finishSecondVideo()">
-        <source src="chann.mp4" type="video/mp4">
-        Your browser does not support video playback.
-      </video>
+    <!-- STEP 2 -->
+    <div class="step-section" id="step2">
+
+        <h1>Yey! You actually said yes!</h1>
+
+        <label for="datetime">
+            What is your free time?
+        </label>
+
+        <input type="datetime-local" id="datetime">
+
+        <button class="btn-submit" onclick="saveDate()">
+            Next Step ➔
+        </button>
+
     </div>
 
-    <!-- FINAL FAREWELL SCREEN -->
-    <div class="farewell-screen" id="farewellScreen">
-      <h1>See yaaah!</h1>
-      <p>Looking forward to seeing you. Take care!</p>
+    <!-- STEP 3 -->
+    <div class="step-section" id="step3">
 
-      <!-- DUCK IMAGE - FINAL ENDING -->
-      <img src="duck.jpg" alt="A cute duck" class="duck-image">
+        <h1>Where & What to Eat?</h1>
+
+        <label for="locationInput">
+            Where do you want to go?
+        </label>
+
+        <input
+            type="text"
+            id="locationInput"
+            placeholder="e.g. Coffee shop, Mall, Park..."
+        >
+
+        <label for="foodInput">
+            What do you want to eat?
+        </label>
+
+        <input
+            type="text"
+            id="foodInput"
+            placeholder="e.g. Samgyupsal, Pizza, Ice cream..."
+        >
+
+        <button class="btn-submit" onclick="savePreferences()">
+            Next Step ➔
+        </button>
+
     </div>
 
-  </div>
+    <!-- STEP 4 -->
+    <div class="step-section" id="step4">
+
+        <h1>What color should we wear?</h1>
+
+        <p class="subtext">
+            Pick an outfit color or choose your own
+        </p>
+
+        <div class="color-btn-group">
+
+            <button
+                class="btn-color btn-white"
+                onclick="chooseColor('White')"
+            >
+                White
+            </button>
+
+            <button
+                class="btn-color btn-black"
+                onclick="chooseColor('Black')"
+            >
+                Black
+            </button>
+
+            <button
+                class="btn-color btn-any"
+                onclick="showCustomColor()"
+            >
+                Others
+            </button>
+
+        </div>
+
+        <div
+            id="customColorSection"
+            style="display:none;margin-top:20px"
+        >
+
+            <label for="customColor">
+                What color would you like to wear?
+            </label>
+
+            <input
+                type="text"
+                id="customColor"
+                placeholder="e.g. Blue, Pink, Red, Beige..."
+            >
+
+            <button
+                class="btn-submit"
+                onclick="submitCustomColor()"
+            >
+                Use This Color
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-section" id="step5">
+
+        <h1>Please screenshot and send it to me</h1>
+
+        <div class="summary-card">
+
+            <div class="summary-item">
+                <strong>Date & Time:</strong>
+                <span id="sumTime"></span>
+            </div>
+
+            <div class="summary-item">
+                <strong>Spot:</strong>
+                <span id="sumPlace"></span>
+            </div>
+
+            <div class="summary-item">
+                <strong>Food:</strong>
+                <span id="sumFood"></span>
+            </div>
+
+            <div class="summary-item">
+                <strong>Dress Code:</strong>
+                <span id="sumDress"></span>
+            </div>
+
+        </div>
+
+        <button
+            class="video-btn"
+            id="videoBtn"
+            onclick="showConfirmation()"
+        >
+            Click Here ↗
+        </button>
+
+        <!-- CONFIRMATION -->
+        <div class="confirmation-box" id="confirmationBox">
+
+            <h2>Are you sure to proceed?</h2>
+
+            <div class="confirmation-actions">
+
+                <button
+                    class="confirm-btn proceed-btn"
+                    onclick="playVideo()"
+                >
+                    Proceed
+                </button>
+
+                <button
+                    class="confirm-btn back-btn"
+                    onclick="goBack()"
+                >
+                    Go Back
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FIRST VIDEO -->
+        <div class="video-container" id="videoContainer">
+
+            <video
+                id="myVideo"
+                controls
+                playsinline
+                preload="metadata"
+                onended="finishVideo()"
+            >
+                <source src="channel.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+
+        </div>
+
+        <!-- SECOND VIDEO -->
+        <div class="video-container" id="secondVideoContainer">
+
+            <video
+                id="secondVideo"
+                controls
+                playsinline
+                preload="metadata"
+                onended="finishSecondVideo()"
+            >
+                <source src="chann.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+
+        </div>
+
+        <!-- FINAL FAREWELL -->
+        <div class="farewell-screen" id="farewellScreen">
+
+            <h1>See yaaah!</h1>
+
+            <p>
+                Looking forward to seeing you. Take care!
+            </p>
+
+            <img
+                src="duck.jpg"
+                alt="A cute duck"
+                class="duck-image"
+            >
+
+        </div>
+
+    </div>
 
 </div>
 
 <!-- THERE'S MORE MODAL -->
 <div class="more-modal" id="moreModal">
-  <div class="more-modal-content">
-    <h2>There's more!</h2>
 
-    <button class="more-proceed-btn" onclick="playSecondVideo()">
-      Proceed ➔
-    </button>
-  </div>
+    <div class="more-modal-content">
+
+        <h2>There's more!</h2>
+
+        <button
+            class="more-proceed-btn"
+            onclick="playSecondVideo()"
+        >
+            Proceed ➔
+        </button>
+
+    </div>
+
 </div>
 
 <script>
+
 const $ = id => document.getElementById(id);
 
 const selectedData = {
-  time: '',
-  place: '',
-  food: '',
-  dress: ''
+    time: '',
+    place: '',
+    food: '',
+    dress: ''
 };
 
 let yesScale = 1;
 
-// Navigation
-function goToStep(number) {
-  for (let i = 1; i <= 5; i++) {
-    $('step' + i).style.display = 'none';
-  }
+/* BIRTHDAY INTRO */
+function startSurprise() {
 
-  $('step' + number).style.display = 'block';
+    $('introScreen').style.display = 'none';
 
-  if (number === 2) {
-    const now = new Date();
-    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-    $('datetime').value = now.toISOString().slice(0, 16);
-  }
+    $('step1').style.display = 'block';
+
 }
 
-// No button interaction
+/* NAVIGATION */
+function goToStep(number) {
+
+    for (let i = 1; i <= 5; i++) {
+        $('step' + i).style.display = 'none';
+    }
+
+    $('step' + number).style.display = 'block';
+
+    if (number === 2) {
+
+        const now = new Date();
+
+        now.setMinutes(
+            now.getMinutes() - now.getTimezoneOffset()
+        );
+
+        $('datetime').value = now.toISOString().slice(0, 16);
+
+    }
+
+}
+
+/* NO BUTTON INTERACTION */
 function growYes() {
-  yesScale += .35;
-  $('yesBtn').style.transform = `scale(${yesScale})`;
+
+    yesScale += .35;
+
+    $('yesBtn').style.transform = `scale(${yesScale})`;
+
 }
 
 $('noBtn').addEventListener('click', e => {
-  e.preventDefault();
-  growYes();
+
+    e.preventDefault();
+
+    growYes();
+
 });
 
 $('noBtn').addEventListener('touchstart', e => {
-  e.preventDefault();
-  growYes();
+
+    e.preventDefault();
+
+    growYes();
+
 }, { passive: false });
 
 $('noBtn').addEventListener('mouseover', growYes);
 
-// Save date
+/* SAVE DATE */
 function saveDate() {
-  const value = $('datetime').value;
 
-  if (!value) {
-    return alert('Please pick a date!');
-  }
+    const value = $('datetime').value;
 
-  selectedData.time = new Date(value).toLocaleString('en-US', {
-    dateStyle: 'full',
-    timeStyle: 'short'
-  });
+    if (!value) {
+        return alert('Please pick a date!');
+    }
 
-  goToStep(3);
+    selectedData.time = new Date(value).toLocaleString('en-US', {
+        dateStyle: 'full',
+        timeStyle: 'short'
+    });
+
+    goToStep(3);
+
 }
 
-// Save preferences
+/* SAVE PREFERENCES */
 function savePreferences() {
-  const place = $('locationInput').value.trim();
-  const food = $('foodInput').value.trim();
 
-  if (!place || !food) {
-    return alert('Please write where you want to go and what to eat!');
-  }
+    const place = $('locationInput').value.trim();
 
-  selectedData.place = place;
-  selectedData.food = food;
+    const food = $('foodInput').value.trim();
 
-  goToStep(4);
+    if (!place || !food) {
+
+        return alert(
+            'Please write where you want to go and what to eat!'
+        );
+
+    }
+
+    selectedData.place = place;
+
+    selectedData.food = food;
+
+    goToStep(4);
+
 }
 
-// Custom color
+/* CUSTOM COLOR */
 function showCustomColor() {
-  $('customColorSection').style.display = 'block';
-  $('customColor').focus();
+
+    $('customColorSection').style.display = 'block';
+
+    $('customColor').focus();
+
 }
 
 function submitCustomColor() {
-  const color = $('customColor').value.trim();
 
-  if (!color) {
-    return alert('Please enter your preferred outfit color!');
-  }
+    const color = $('customColor').value.trim();
 
-  chooseColor(color);
+    if (!color) {
+
+        return alert(
+            'Please enter your preferred outfit color!'
+        );
+
+    }
+
+    chooseColor(color);
+
 }
 
-// Final summary
+/* FINAL SUMMARY */
 function chooseColor(color) {
-  selectedData.dress = color + ' Outfit';
 
-  const fields = {
-    sumTime: 'time',
-    sumPlace: 'place',
-    sumFood: 'food',
-    sumDress: 'dress'
-  };
+    selectedData.dress = color + ' Outfit';
 
-  Object.entries(fields).forEach(([id, key]) => {
-    $(id).textContent = selectedData[key];
-  });
+    const fields = {
+        sumTime: 'time',
+        sumPlace: 'place',
+        sumFood: 'food',
+        sumDress: 'dress'
+    };
 
-  goToStep(5);
+    Object.entries(fields).forEach(([id, key]) => {
+
+        $(id).textContent = selectedData[key];
+
+    });
+
+    goToStep(5);
+
 }
 
-// Show first confirmation
+/* SHOW CONFIRMATION */
 function showConfirmation() {
-  $('videoBtn').style.display = 'none';
-  $('confirmationBox').style.display = 'block';
-}
 
-// Go back to summary
-function goBack() {
-  $('confirmationBox').style.display = 'none';
-  $('videoBtn').style.display = 'block';
-}
+    $('videoBtn').style.display = 'none';
 
-// Play first video
-function playVideo() {
-  const video = $('myVideo');
-
-  $('confirmationBox').style.display = 'none';
-  $('videoContainer').style.display = 'block';
-
-  video.currentTime = 0;
-
-  video.play().catch(() => {
-    $('videoContainer').style.display = 'none';
     $('confirmationBox').style.display = 'block';
-    alert('Unable to play the video. Please try again.');
-  });
+
 }
 
-// First video ends: show There's More modal
+/* GO BACK */
+function goBack() {
+
+    $('confirmationBox').style.display = 'none';
+
+    $('videoBtn').style.display = 'block';
+
+}
+
+/* PLAY FIRST VIDEO */
+function playVideo() {
+
+    const video = $('myVideo');
+
+    $('confirmationBox').style.display = 'none';
+
+    $('videoContainer').style.display = 'block';
+
+    video.currentTime = 0;
+
+    video.play().catch(() => {
+
+        $('videoContainer').style.display = 'none';
+
+        $('confirmationBox').style.display = 'block';
+
+        alert('Unable to play the video. Please try again.');
+
+    });
+
+}
+
+/* FIRST VIDEO ENDS */
 function finishVideo() {
-  const video = $('myVideo');
 
-  video.pause();
-  video.currentTime = 0;
+    const video = $('myVideo');
 
-  $('videoContainer').style.display = 'none';
-  $('moreModal').style.display = 'flex';
-}
+    video.pause();
 
-// Proceed to second video
-function playSecondVideo() {
-  const video = $('secondVideo');
+    video.currentTime = 0;
 
-  $('moreModal').style.display = 'none';
-  $('secondVideoContainer').style.display = 'block';
+    $('videoContainer').style.display = 'none';
 
-  video.currentTime = 0;
-
-  video.play().catch(() => {
-    $('secondVideoContainer').style.display = 'none';
     $('moreModal').style.display = 'flex';
-    alert('Unable to play chann.mp4. Please check the video file.');
-  });
+
 }
 
-// Second video ends: show final duck photo
+/* PLAY SECOND VIDEO */
+function playSecondVideo() {
+
+    const video = $('secondVideo');
+
+    $('moreModal').style.display = 'none';
+
+    $('secondVideoContainer').style.display = 'block';
+
+    video.currentTime = 0;
+
+    video.play().catch(() => {
+
+        $('secondVideoContainer').style.display = 'none';
+
+        $('moreModal').style.display = 'flex';
+
+        alert(
+            'Unable to play chann.mp4. Please check the video file.'
+        );
+
+    });
+
+}
+
+/* SECOND VIDEO ENDS */
 function finishSecondVideo() {
-  const video = $('secondVideo');
 
-  video.pause();
-  video.currentTime = 0;
+    const video = $('secondVideo');
 
-  $('secondVideoContainer').style.display = 'none';
-  $('farewellScreen').style.display = 'block';
+    video.pause();
+
+    video.currentTime = 0;
+
+    $('secondVideoContainer').style.display = 'none';
+
+    $('farewellScreen').style.display = 'block';
+
 }
+
 </script>
 
 </body>
