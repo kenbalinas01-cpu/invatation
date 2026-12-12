@@ -69,16 +69,14 @@ body {
     }
 }
 
-/* MAIN CARD */
+/* MAIN CARD (NO INTERNAL SCROLLBAR) */
 .card {
     width: 90%;
     max-width: 600px;
-    max-height: 90vh;
     padding: 35px 25px;
     position: relative;
     z-index: 2;
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden;
     text-align: center;
     background: rgba(255,255,255,.82);
     backdrop-filter: blur(20px);
